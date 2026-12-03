@@ -1,0 +1,12 @@
+/* Prototyyppi B – motiivikortit ja toistokentät (muu ulkoasu on yhteistä base.css:n kanssa) */
+.modgrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.modcard { display: block; }
+.modcard .lbl { display: flex; width: 100%; min-height: 76px; border-radius: var(--radius); padding: var(--s2) var(--s3); gap: var(--s3); }
+.modcard small { color: var(--muted); font-weight: 400; }
+.thumb { display: inline-grid; gap: 1px; align-content: center; flex: none; }
+.thumb i { width: 5px; height: 5px; background: #E6E1DA; display: block; }
+.thumb i.on { background: var(--text); }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s2); }
+.row3 label { font-size: .875rem; }
+#modpanel[hidden] { display: none; }
+@media (max-width: 400px) { .row3 { grid-template-columns: 1fr 1fr; } }
