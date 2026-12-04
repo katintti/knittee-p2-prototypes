@@ -5,7 +5,7 @@ Kirjoneulemallien suunnittelutyökalun (ruudukkoeditori) kaksi mobiilissa testat
 | Prototyyppi | P1-konsepti | Kuvaus | Versiotunniste |
 |---|---|---|---|
 | `prototype-a/` | A "Ruutu ruudulta" | Iso ruudukko, paletti, piirto ja täyttö | `p2-A-v1.0` |
-| `prototype-b/` | B "Moduulit ja toistot" | Valmiit motiivit, toistot ja ruututaso | `p2-B-v1.0` |
+| `prototype-b/` | B "Moduulit ja toistot" | Valmiit motiivit, toistot ja ruututaso | `p2-B-v1.1` |
 
 C-konseptin mitoitusvaihe (koko ja neulenäyte) on molemmissa luontilomakkeessa, koska P1:ssä päätettiin niin. Kuvamuunnos jätettiin tulevaisuuteen.
 
@@ -23,7 +23,7 @@ Avaa GitHub Pages -osoite puhelimella tai selaimessa. Ilman palvelinta voi avata
 | Tagi | Sisältö |
 |---|---|
 | `p2-testiversio-v1.0` | Testattu versio (A ja B) |
-| `p2-iteroitu-v1.1` | Testien jälkeen tehdyt muutokset |
+| `p2-iteroitu-v1.1` | Testien jälkeen tehdyt muutokset: B:n työkaluasetukset säilyvät paluussa esikatselusta (B 1.1) |
 
 ## Tekoälyn käyttö
 Prototyypit on toteutettu Clauden (Anthropic) avulla, ja käyttö on kirjattu `ai-use-log.md`-tiedostoon kurssirepossa. Testidata on synteettistä.

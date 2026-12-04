@@ -1,9 +1,12 @@
 /* Prototyyppi B – "Moduulit ja toistot" (P1 konsepti B)
    Kuvio kootaan valmiista motiiveista (tähti, vinoruutu, reunus, risti), joita sijoitetaan ja toistetaan.
    Yksityiskohdat muokataan Ruututaso-tilassa. Mitoitus on mukana luontilomakkeessa (C:n oivallus). */
+/* Työkaluasetukset säilyvät, kun editori rakennetaan uudelleen (esim. paluu esikatselusta). Lisätty versiossa 1.1 testihavainnon perusteella. */
+var saved = { mode: 'moduuli', module: 'tahti', color: null, nx: '1', ny: '1', gap: '1' };
+
 KT.start({
   proto: 'B',
-  version: '1.0',
+  version: '1.1',
   storeKey: 'knittee-p2-b',
   editor: {
     mount: function (tools, host, api) {
@@ -14,8 +17,9 @@ KT.start({
         { id: 'reunus', name: 'Reunus', info: '1 rivi, koko leveys', full: true, rows: ['#########'] },
         { id: 'risti', name: 'Risti', info: '3 × 3 ruutua', rows: ['.#.', '###', '.#.'] }
       ];
-      var mode = 'moduuli', mod = MODULES[0];
-      var color = p.colors.filter(function (c) { return c !== p.bg; })[0] || p.colors[0];
+      var mode = saved.mode;
+      var mod = MODULES.filter(function (m) { return m.id === saved.module; })[0] || MODULES[0];
+      var color = p.colors.indexOf(saved.color) >= 0 ? saved.color : (p.colors.filter(function (c) { return c !== p.bg; })[0] || p.colors[0]);
 
       function thumb(m) {
         var w = m.rows[0].length;
@@ -24,18 +28,18 @@ KT.start({
       }
       tools.innerHTML =
         '<fieldset><legend>Tila</legend><div class="chips-row">' +
-          '<label class="pick"><input type="radio" name="mode" value="moduuli" checked><span class="lbl">Moduulit</span></label>' +
-          '<label class="pick"><input type="radio" name="mode" value="ruutu"><span class="lbl">Ruututaso</span></label>' +
+          '<label class="pick"><input type="radio" name="mode" value="moduuli"' + (mode === 'moduuli' ? ' checked' : '') + '><span class="lbl">Moduulit</span></label>' +
+          '<label class="pick"><input type="radio" name="mode" value="ruutu"' + (mode === 'ruutu' ? ' checked' : '') + '><span class="lbl">Ruututaso</span></label>' +
         '</div></fieldset>' +
-        '<div id="modpanel">' +
-          '<fieldset><legend>Motiivi</legend><div class="modgrid">' + MODULES.map(function (m, i) {
-            return '<label class="pick modcard"><input type="radio" name="module" value="' + m.id + '"' + (i === 0 ? ' checked' : '') + '><span class="lbl">' + thumb(m) +
+        '<div id="modpanel"' + (mode === 'moduuli' ? '' : ' hidden') + '>' +
+          '<fieldset><legend>Motiivi</legend><div class="modgrid">' + MODULES.map(function (m) {
+            return '<label class="pick modcard"><input type="radio" name="module" value="' + m.id + '"' + (m === mod ? ' checked' : '') + '><span class="lbl">' + thumb(m) +
               '<span><strong>' + m.name + '</strong><br><small>' + m.info + '</small></span></span></label>';
           }).join('') + '</div></fieldset>' +
           '<fieldset><legend>Toistot</legend><div class="row3">' +
-            '<div class="field"><label for="nx">Vaakasuunnassa (kpl)</label><input id="nx" class="input" type="number" inputmode="numeric" min="1" max="10" value="1"></div>' +
-            '<div class="field"><label for="ny">Pystysuunnassa (kpl)</label><input id="ny" class="input" type="number" inputmode="numeric" min="1" max="10" value="1"></div>' +
-            '<div class="field"><label for="gap">Väli (ruutua)</label><input id="gap" class="input" type="number" inputmode="numeric" min="0" max="10" value="1"></div>' +
+            '<div class="field"><label for="nx">Vaakasuunnassa (kpl)</label><input id="nx" class="input" type="number" inputmode="numeric" min="1" max="10" value="' + saved.nx + '"></div>' +
+            '<div class="field"><label for="ny">Pystysuunnassa (kpl)</label><input id="ny" class="input" type="number" inputmode="numeric" min="1" max="10" value="' + saved.ny + '"></div>' +
+            '<div class="field"><label for="gap">Väli (ruutua)</label><input id="gap" class="input" type="number" inputmode="numeric" min="0" max="10" value="' + saved.gap + '"></div>' +
           '</div><p class="hint" id="rephint"></p></fieldset>' +
         '</div>' +
         '<fieldset><legend>Väri</legend>' + KT.paletteHTML(p, 'color', color) + '</fieldset>' +
@@ -58,9 +62,10 @@ KT.start({
         if (n === 'mode') { mode = e.target.value; tools.querySelector('#modpanel').hidden = mode !== 'moduuli'; api.message('Tila: ' + (mode === 'moduuli' ? 'moduulit' : 'ruututaso') + '.'); }
         if (n === 'module') { mod = MODULES.filter(function (m) { return m.id === e.target.value; })[0]; }
         if (n === 'color') color = e.target.value;
+        saved.mode = mode; saved.module = mod.id; saved.color = color;
         summary();
       });
-      tools.addEventListener('input', summary);
+      tools.addEventListener('input', function () { saved.nx = nx.value; saved.ny = ny.value; saved.gap = gap.value; summary(); });
 
       function place(r, c) {
         var pt = api.getPattern();
